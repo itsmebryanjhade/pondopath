@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata: Metadata = { title: "Privacy | PondoPath by SoloForge", description: "What PondoPath collects, why, and the choices you have." };
+export const metadata: Metadata = { title: "Privacy | PondoPath by SoloForge", description: "What PondoPath collects, why, and the choices you have.", alternates: { canonical: "/privacy" } };
 
 export default function Privacy() {
   return (

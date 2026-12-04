@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { DM_Sans, Manrope } from "next/font/google";
@@ -7,7 +8,36 @@ import { LandingPreview } from "@/components/landing-preview";
 import { CONTACT_EMAIL } from "@/components/legal-page";
 import { ProductBrand } from "@/components/product-brand";
 import { CountUpAmount, MotionListItem, ViewportSection } from "@/components/viewport-motion";
+import { OG_IMAGE, SITE_URL } from "@/lib/site";
 import styles from "./landing.module.css";
+
+const title = "PondoPath by SoloForge | Cash-Flow Action Planner";
+const description =
+  "PondoPath turns unpaid invoices, customer payment promises and upcoming expenses into one 30-day cash plan for small Philippine B2B teams.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "PondoPath", title, description, url: "/", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE.url] },
+};
+
+/** Names the site and the app for search engines, and credits who built it. */
+const jsonLd = [
+  { "@context": "https://schema.org", "@type": "WebSite", name: "PondoPath", url: `${SITE_URL}/` },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "PondoPath",
+    url: `${SITE_URL}/`,
+    description,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any (web browser)",
+    image: `${SITE_URL}${OG_IMAGE.url}`,
+    author: { "@type": "Person", name: "Bryan Jhade Ebuan", url: "https://bryanjhadeebuan.sanx.dev" },
+  },
+];
 
 const bodyFont = DM_Sans({ subsets: ["latin"], display: "swap" });
 const headingFont = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-landing-heading" });
@@ -113,6 +143,7 @@ function SectionHeading({ id, eyebrow, title, description }: { id: string; eyebr
 export default function Home() {
   return (
     <div className={`${styles.landing} ${bodyFont.className} ${headingFont.variable}`}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <a className="skip-link" href="#landing-main">Skip to content</a>
       <header className={styles.header}>
         <div className={styles.headerInner}>
@@ -346,7 +377,7 @@ export default function Home() {
         <div><ProductBrand /><p>Cash-flow action planning for small Philippine B2B businesses.</p></div>
         <div className={styles.footerMeta}><a href="mailto:bryanjhade.e@gmail.com">bryanjhade.e@gmail.com</a><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
         <p className={styles.disclaimer}>Pilot version. Not accounting, tax or payment software.</p>
-        <p className={styles.copyright}>© 2026 SoloForge.</p>
+        <p className={styles.copyright}>© 2026 SoloForge. Built by <a href="https://bryanjhadeebuan.sanx.dev">Bryan Jhade Ebuan</a></p>
       </footer>
     </div>
   );

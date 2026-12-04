@@ -273,6 +273,8 @@
 .footerMeta a:hover { color: var(--green-700); }
 .disclaimer, .copyright { padding-top: 18px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 12px; }
 .copyright { text-align: right; }
+.copyright a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.copyright a:hover { color: var(--green-700); }
 
 @media (max-width: 1180px) {
   .desktopNav { display: none; }

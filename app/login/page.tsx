@@ -4,7 +4,7 @@ import { LoginForm } from "./login-form";
 import { AuthShell } from "@/components/auth-shell";
 import styles from "@/app/auth.module.css";
 
-export const metadata = { title: "Sign in | PondoPath" };
+export const metadata = { title: "Sign in | PondoPath", alternates: { canonical: "/login" } };
 
 async function SessionNotice({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { reason } = await searchParams;
